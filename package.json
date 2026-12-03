@@ -1,0 +1,15 @@
+{
+  "name": "email-calendar-ops",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Edgar's Email & Calendar Operations App — public-safe BioLama playable dashboard",
+  "license": "MIT",
+  "scripts": {
+    "start": "node app/serve.js",
+    "play": "./run.exe",
+    "plays": "./run.exe --list",
+    "check": "node master-task-list/append-task.js --check && bash scripts/secret-scan.sh",
+    "regen": "node master-task-list/append-task.js --regen",
+    "discern": "node scripts/discern-update.js"
+  }
+}

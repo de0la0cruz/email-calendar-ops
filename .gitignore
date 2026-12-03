@@ -1,0 +1,8 @@
+# Private config and secrets never enter git
+.env
+.env.*
+config.local.json
+private/
+.DS_Store
+node_modules/
+*.log

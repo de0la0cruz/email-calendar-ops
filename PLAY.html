@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Email &amp; Calendar Operations — Play</title>
+  <link rel="stylesheet" href="app/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <h1>Email &amp; Calendar Operations</h1>
+        <p class="tag">Four-day mail triage, USPS bank-mail tracker, non-overlapping Apple Calendar, T−5 reminders, and a 1-hour Zoom-link chaser. Launch plays with <code>./run.exe --list</code>. Synthetic demo data only.</p>
+      </div>
+      <div class="clock">
+        <div class="label">America/Detroit</div>
+        <div class="time" id="clock-time">—</div>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi"><b id="kpi-mail">0</b><span>Unanswered threads (4-day window)</span></div>
+      <div class="kpi"><b id="kpi-usps">0</b><span>Huntington-category mail in transit</span></div>
+      <div class="kpi"><b id="kpi-cal">0</b><span>Live meetings (3–4 week horizon)</span></div>
+      <div class="kpi"><b id="kpi-chase">0</b><span>Zoom chases + missing T−5 reminders</span></div>
+    </section>
+
+    <div id="flash" hidden></div>
+
+    <nav class="tabs">
+      <button data-tab="triage" class="active">Mail triage</button>
+      <button data-tab="usps">USPS / bank mail</button>
+      <button data-tab="calendar">Calendar</button>
+      <button data-tab="reminders">T−5 reminders</button>
+      <button data-tab="zoom">Zoom chaser</button>
+    </nav>
+
+    <section data-panel="triage" class="grid">
+      <div class="panel">
+        <h2>Gmail + iCloud + LinkedIn/portal — last 4 days</h2>
+        <div class="filters">
+          <button class="chip active" data-mail-filter="all">All</button>
+          <button class="chip" data-mail-filter="unanswered">Unanswered</button>
+          <button class="chip" data-mail-filter="gmail">Gmail</button>
+          <button class="chip" data-mail-filter="icloud">iCloud Mail</button>
+          <button class="chip" data-mail-filter="linkedin">LinkedIn</button>
+          <button class="chip" data-mail-filter="portal">Portals</button>
+        </div>
+        <div id="mail-list"></div>
+      </div>
+      <div class="panel">
+        <h2>Standing rules</h2>
+        <p class="tag">Reply to every unanswered job inquiry and scheduling thread, including LinkedIn and job-board portals. After a meeting is created, send Edgar the calendar/meeting link. Do not store private addresses or thread bodies in git. Operator plays: <code>./run.exe gmail</code>, <code>icloud</code>, <code>usps</code>, <code>calendar</code>, <code>reminders</code>, <code>zoom</code>. Nested ledger: <code>master-task-list/run.exe</code>. Chat updates pass <code>./run.exe discern</code> first (write-forward only).</p>
+        <h2>Execution log</h2>
+        <div class="log" id="log"></div>
+      </div>
+    </section>
+
+    <section data-panel="usps" hidden>
+      <div class="panel">
+        <h2>USPS Informed Delivery — Huntington Bank category</h2>
+        <p class="tag">Track expected vs arrived pieces. Images, account numbers, and street addresses stay off this board.</p>
+        <div id="usps-list"></div>
+      </div>
+    </section>
+
+    <section data-panel="calendar" hidden class="grid">
+      <div class="panel">
+        <h2>Apple Calendar — 3–4 week horizon, no overlaps</h2>
+        <p class="tag">Hard block: Tue/Thu 6–7 PM ET. Weekdays 9 AM–5 PM ET (Wednesday from 11 AM). 15-minute gaps. Double-booking is forbidden.</p>
+        <div class="cal" id="cal-list"></div>
+      </div>
+      <div class="panel">
+        <h2>Book a meeting</h2>
+        <form class="schedule" id="schedule-form">
+          <label>Title
+            <input id="mtg-title" maxlength="80" placeholder="Video screen — role">
+          </label>
+          <label>Start (local clock; engine evaluates in ET)
+            <input id="mtg-start" type="datetime-local">
+          </label>
+          <label>Mode
+            <select id="mtg-mode">
+              <option value="video">Video (Zoom required)</option>
+              <option value="phone-employer-calls">Phone — employer calls you (Zoom exempt)</option>
+            </select>
+          </label>
+          <label>Zoom link (optional)
+            <input id="mtg-link" placeholder="https://zoom.example.com/j/…">
+          </label>
+          <div class="actions">
+            <button class="primary" type="submit">Book (no overlaps)</button>
+            <button type="button" id="suggest-slot">Suggest next open slot</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section data-panel="reminders" hidden>
+      <div class="panel">
+        <h2>Apple Reminder checklist — 5 minutes before every meeting</h2>
+        <p class="tag">Overrides the older 1-hour reminder rule. Historical meetings that already passed do not get a new reminder.</p>
+        <div id="reminder-list"></div>
+      </div>
+    </section>
+
+    <section data-panel="zoom" hidden>
+      <div class="panel">
+        <h2>Zoom-Link Chaser — T−60 auto-cancel</h2>
+        <p class="tag">Chase continuously. If a <em>video</em> meeting still has no Zoom link 1 hour before start, delete it and notify Edgar. Phone interviews where the employer calls you are exempt.</p>
+        <div class="actions" style="margin-bottom:12px">
+          <button class="primary" id="run-watch">Run watch now</button>
+        </div>
+        <div id="zoom-list"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        Offline BioLama player · <code>./run.exe --list</code> · local Ollama
+        <code>http://127.0.0.1:11434</code> · Discerner
+        <code>http://127.0.0.1:8795</code>
+      </div>
+      <div>
+        <a href="SOP.md">SOP</a> ·
+        <a href="MODUS-OPERANDI.md">Modus operandi</a> ·
+        <a href="INSTRUCTIONS.md">Instructions</a> ·
+        <a href="DISCERNER.md">Discerner</a> ·
+        <button class="alt" id="reset">Reset demo</button>
+      </div>
+    </footer>
+  </div>
+  <script src="app/engine.js"></script>
+  <script src="app/data.js"></script>
+  <script src="app/app.js"></script>
+</body>
+</html>

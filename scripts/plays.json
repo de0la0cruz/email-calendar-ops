@@ -1,0 +1,202 @@
+{
+  "schema": "email-ops.plays/v1",
+  "app": "email-calendar-ops",
+  "ollama": "http://127.0.0.1:11434",
+  "discerner": "http://127.0.0.1:8795",
+  "apps": {
+    "email-calendar-ops": {
+      "title": "Email & Calendar Operations",
+      "plays": [
+        {
+          "id": "serve",
+          "aliases": ["dashboard", "play", "html"],
+          "title": "Start the playable dashboard",
+          "viaOllama": true,
+          "local": "serve",
+          "card": "Open PLAY.html / http://127.0.0.1:43173. Offline BioLama player."
+        },
+        {
+          "id": "probe",
+          "aliases": ["ollama-probe", "models"],
+          "title": "Probe local Ollama and select the host Qwen model",
+          "viaOllama": true,
+          "local": "probe",
+          "card": "GET http://127.0.0.1:11434/api/tags and pick the SOP-OllamaDefault Qwen model."
+        },
+        {
+          "id": "ping",
+          "aliases": ["ollama-ping", "smoke"],
+          "title": "Ping the selected Qwen model",
+          "viaOllama": true,
+          "local": "ping",
+          "card": "Generate a one-word pong through /api/generate."
+        },
+        {
+          "id": "gmail",
+          "aliases": ["step-01", "triage-gmail"],
+          "title": "Four-day Gmail triage",
+          "viaOllama": true,
+          "local": "none",
+          "card": "ECO-1 Gmail: last 4 days. Reply to every unanswered job inquiry and scheduling thread. No private bodies in git."
+        },
+        {
+          "id": "icloud",
+          "aliases": ["step-02", "triage-icloud"],
+          "title": "Four-day iCloud Mail triage",
+          "viaOllama": true,
+          "local": "none",
+          "card": "ECO-1 iCloud Mail: same 4-day unanswered rule on the second mailbox."
+        },
+        {
+          "id": "mail",
+          "aliases": ["triage"],
+          "title": "Four-day Gmail + iCloud + portal sweep",
+          "viaOllama": true,
+          "local": "none",
+          "card": "ECO-1 + ECO-2. Sweep both mailboxes and LinkedIn/portals. A no-reply notification is not the thread."
+        },
+        {
+          "id": "portal",
+          "aliases": ["step-03", "linkedin"],
+          "title": "Portal and LinkedIn responses",
+          "viaOllama": true,
+          "local": "none",
+          "card": "ECO-2. Reply inside the portal. Tag [BLOCK:PORTAL] when a browser pass is required."
+        },
+        {
+          "id": "usps",
+          "aliases": ["step-04", "huntington"],
+          "title": "USPS Informed Delivery — Huntington Bank category",
+          "viaOllama": true,
+          "local": "none",
+          "card": "ECO-3. Track expected vs arrived. Never commit scans, account numbers, or street images."
+        },
+        {
+          "id": "calendar",
+          "aliases": ["step-05", "book"],
+          "title": "Non-overlapping Apple Calendar (3–4 weeks)",
+          "viaOllama": true,
+          "local": "none",
+          "card": "ECO-4. No overlaps. Honor Tue/Thu 6–7 PM ET. Send Edgar the calendar/meeting link for every booking."
+        },
+        {
+          "id": "reminders",
+          "aliases": ["step-06", "t-5"],
+          "title": "Apple Reminder at T−5 minutes",
+          "viaOllama": true,
+          "local": "none",
+          "card": "ECO-5. One reminder five minutes before every live meeting. Past meetings get the calendar event only."
+        },
+        {
+          "id": "zoom",
+          "aliases": ["step-07", "chaser", "t-60"],
+          "title": "Zoom-link chaser at T−60",
+          "viaOllama": true,
+          "local": "none",
+          "card": "ECO-6 + ECO-7. Chase continuously. Delete and notify if a video meeting still lacks a Zoom link 1 hour before start. Phone interviews where the employer calls you are GREEN / exempt."
+        },
+        {
+          "id": "check",
+          "aliases": ["ledger"],
+          "title": "Master-task-list --check",
+          "viaOllama": true,
+          "local": "check",
+          "card": "node master-task-list/append-task.js --check must pass."
+        },
+        {
+          "id": "scan",
+          "aliases": ["secret-scan", "hygiene-scan"],
+          "title": "Secret / PII scan",
+          "viaOllama": true,
+          "local": "scan",
+          "card": "./scripts/secret-scan.sh must exit 0 before every commit."
+        },
+        {
+          "id": "hygiene",
+          "aliases": ["step-08"],
+          "title": "Public-repo hygiene (check + scan)",
+          "viaOllama": true,
+          "local": "hygiene",
+          "card": "ECO-9. --check and secret-scan both green. Write-forward only. Never force-push."
+        },
+        {
+          "id": "regen",
+          "aliases": ["ledger-regen"],
+          "title": "Regenerate master-task-list markdown",
+          "viaOllama": true,
+          "local": "regen",
+          "card": "node master-task-list/append-task.js --regen from the JSON source of truth."
+        },
+        {
+          "id": "discern",
+          "aliases": ["discerner", "discern-update"],
+          "title": "Discernment-update hook",
+          "viaOllama": true,
+          "local": "discern",
+          "card": "Classify a prompt/response via Discerner :8795 or local Ollama. Write-forward filing only."
+        }
+      ]
+    },
+    "master-task-list": {
+      "title": "Master Task List (schema 1.1.0)",
+      "plays": [
+        {
+          "id": "check",
+          "aliases": ["ledger"],
+          "title": "Validate ledger JSON and generated Markdown",
+          "viaOllama": true,
+          "local": "check",
+          "card": "append-task.js --check. Schema 1.1.0. Write-forward only."
+        },
+        {
+          "id": "regen",
+          "aliases": ["ledger-regen"],
+          "title": "Regenerate Markdown from master-task-list.json",
+          "viaOllama": true,
+          "local": "regen",
+          "card": "append-task.js --regen."
+        },
+        {
+          "id": "list-tasks",
+          "aliases": ["ls", "tasks"],
+          "title": "List numbered tasks",
+          "viaOllama": true,
+          "local": "list-tasks",
+          "card": "Print id, status, title from master-task-list.json."
+        },
+        {
+          "id": "add",
+          "aliases": ["--add"],
+          "title": "Add a write-forward task",
+          "viaOllama": true,
+          "local": "add",
+          "card": "append-task.js --add --title … Remaining flags pass through."
+        },
+        {
+          "id": "update",
+          "aliases": ["--update"],
+          "title": "Append a task history row",
+          "viaOllama": true,
+          "local": "update",
+          "card": "append-task.js --update <id> --status … Remaining flags pass through."
+        },
+        {
+          "id": "discern",
+          "aliases": ["discerner"],
+          "title": "Run the parent discernment-update hook",
+          "viaOllama": true,
+          "local": "discern",
+          "card": "Classify against this sub-app; file write-forward into master-task-list/."
+        },
+        {
+          "id": "probe",
+          "aliases": ["ollama-probe"],
+          "title": "Probe local Ollama from this sub-app",
+          "viaOllama": true,
+          "local": "probe",
+          "card": "Same host Qwen default as the parent app."
+        }
+      ]
+    }
+  }
+}

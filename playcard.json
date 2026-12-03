@@ -1,0 +1,122 @@
+{
+  "schema": "gbotar0.playcard/v1",
+  "bot": "EMAIL",
+  "repo": "https://github.com/de0la0cruz/email-calendar-ops",
+  "visibility": "public",
+  "ollama": {
+    "endpoint": "http://127.0.0.1:11434",
+    "discerner": "http://127.0.0.1:8795/discern"
+  },
+  "owner_commands": [
+    {
+      "cmd": "EMAIL: triage",
+      "summary": "Triage the last 4 days of Gmail, iCloud Mail, and USPS Informed Delivery (Huntington mail); surface unanswered job/scheduling threads as draft cards (never auto-send)."
+    },
+    {
+      "cmd": "EMAIL: schedule & chase",
+      "summary": "Book non-overlapping Apple Calendar slots 3-4 weeks out, add 5-minute Apple Reminders, and chase Zoom links at T-60 with auto-cancel (phone interviews exempt)."
+    },
+    {
+      "cmd": "EMAIL: sync",
+      "summary": "Run secret-scan, push write-forward to de0la0cruz/email-calendar-ops, and mirror to box, Studio, Mini (>5 GB free only), and Air; verify ./run.exe --list on each."
+    }
+  ],
+  "bot_commands": [
+    {
+      "id": 85,
+      "cmd": "email.inbox.triage",
+      "summary": "Triage last 4 days of Gmail + iCloud Mail + USPS Informed Delivery (Huntington Bank mail) for priority/actionable threads",
+      "mode": "read"
+    },
+    {
+      "id": 86,
+      "cmd": "email.search <query>",
+      "summary": "Search threads by sender, subject, or workstream",
+      "mode": "read"
+    },
+    {
+      "id": 87,
+      "cmd": "email.thread.read <id>",
+      "summary": "Read full thread & extract commitments/deadlines",
+      "mode": "read"
+    },
+    {
+      "id": 88,
+      "cmd": "email.draft.create <to> <subj>",
+      "summary": "Create DraftExternalMessage card (never auto-send)",
+      "mode": "gate"
+    },
+    {
+      "id": 89,
+      "cmd": "email.draft.mailbox <id>",
+      "summary": "Save draft in Gmail/Outlook Drafts when requested",
+      "mode": "write-forward"
+    },
+    {
+      "id": 90,
+      "cmd": "email.attachments.fetch <id>",
+      "summary": "Download attachment to box staging folder",
+      "mode": "write-forward"
+    },
+    {
+      "id": 91,
+      "cmd": "email.receipt.extract",
+      "summary": "Extract order/billing/verification receipts for ledger",
+      "mode": "write-forward"
+    },
+    {
+      "id": 92,
+      "cmd": "email.school.check",
+      "summary": "Flag school/co-parenting mail without leaking PII to public repos",
+      "mode": "gate"
+    },
+    {
+      "id": 93,
+      "cmd": "email.followup.queue",
+      "summary": "Hand open email action items to GbotQ1",
+      "mode": "relay"
+    },
+    {
+      "id": 94,
+      "cmd": "email.status.digest",
+      "summary": "Send unread/priority summary to GbotS1",
+      "mode": "relay"
+    },
+    {
+      "id": 95,
+      "cmd": "email.unsub.audit",
+      "summary": "List noisy senders for cleanup review",
+      "mode": "read"
+    },
+    {
+      "id": 96,
+      "cmd": "email.contacts.verify <addr>",
+      "summary": "Verify recipient address before drafting",
+      "mode": "gate"
+    },
+    {
+      "id": 97,
+      "cmd": "email.ics.extract",
+      "summary": "Pull calendar invites into non-overlapping Apple Calendar slots 3-4 weeks out (Tue/Thu 6-7 PM ET hard block), add 5-min Apple Reminders, chase missing Zoom links at T-60 and auto-cancel if none (employer-calls-you phone interviews exempt)",
+      "mode": "write-forward"
+    },
+    {
+      "id": 98,
+      "cmd": "email.discern.emit",
+      "summary": "Send actionable email summary to Discerner :8795",
+      "mode": "relay"
+    },
+    {
+      "id": 99,
+      "cmd": "email.pii.guard",
+      "summary": "Block any private email body/address from public git repos",
+      "mode": "gate"
+    },
+    {
+      "id": 100,
+      "cmd": "email.confirm.gate",
+      "summary": "Wait for explicit owner Send approval before any outbound mail",
+      "mode": "gate"
+    }
+  ]
+}

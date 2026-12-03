@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Nested sub-app play launcher for master-task-list (schema 1.1.0).
+# Every new app and nested sub-app must ship run.exe (POSIX bash, chmod +x).
+set -euo pipefail
+APP_DIR="$(cd "$(dirname "$0")" && pwd)"
+REPO_ROOT="$(cd "$APP_DIR/.." && pwd)"
+APP_SLUG="master-task-list"
+# shellcheck source=../scripts/run-lib.sh
+source "$REPO_ROOT/scripts/run-lib.sh"
+run_main "$@"

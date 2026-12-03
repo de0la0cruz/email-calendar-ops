@@ -1,0 +1,40 @@
+{
+  "schema": "email-ops.ollama-qwen.config/v1",
+  "app": "email-calendar-ops",
+  "nativeBaseUrl": "http://127.0.0.1:11434",
+  "baseUrl": "http://127.0.0.1:11434/v1",
+  "apiKeyNote": "Ollama ignores the key; set OLLAMA_API_KEY to any placeholder. No secret is stored in this tree.",
+  "selection": {
+    "qwenPreference": [
+      "qwen3-coder:30b",
+      "qwen2.5-coder:7b",
+      "qwen2.5:7b-instruct",
+      "qwen2.5:1.5b-instruct",
+      "qwen2.5:0.5b"
+    ],
+    "genericFallback": ["mistral:latest", "llama3.2:latest"],
+    "excluded": "embedding-only models are never selected for chat"
+  },
+  "hosts": {
+    "studio": {
+      "label": "Mac Studio",
+      "preferred": "qwen3-coder:30b",
+      "fallbacks": ["qwen2.5-coder:7b", "qwen2.5:7b-instruct"]
+    },
+    "mini": {
+      "label": "Mac Mini",
+      "preferred": "qwen2.5:7b-instruct",
+      "fallbacks": ["qwen2.5:1.5b-instruct"]
+    },
+    "air": {
+      "label": "MacBook Air",
+      "preferred": "qwen2.5-coder:7b",
+      "fallbacks": ["qwen2.5:7b-instruct", "qwen2.5:1.5b-instruct"]
+    },
+    "box": {
+      "label": "Linux box",
+      "preferred": "qwen2.5:1.5b-instruct",
+      "fallbacks": ["qwen2.5:0.5b"]
+    }
+  }
+}

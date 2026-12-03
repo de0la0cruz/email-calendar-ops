@@ -1,0 +1,7 @@
+email-calendar-ops snapshot
+commit: a834722b1cfda90e5d252f282155f714df6961d9
+short: a834722
+when: 2026-12-03T15:35:40Z
+intended public GitHub: https://github.com/de0la0cruz/email-calendar-ops
+mirror hosts: Mac Studio, box, Mac Mini, MacBook Air
+verify: ./run.exe --list && node master-task-list/append-task.js --check && ./scripts/secret-scan.sh

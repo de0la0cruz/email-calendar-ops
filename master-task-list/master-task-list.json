@@ -1,0 +1,375 @@
+{
+  "schemaVersion": "1.1.0",
+  "app": "email-calendar-ops",
+  "updatedAt": "2026-12-03 10:34 AM ET",
+  "timezone": "America/Detroit",
+  "writeForwardOnly": true,
+  "location": {
+    "cloud": "public repository root / master-task-list/",
+    "branch": "main",
+    "hosts": [
+      "operator workstation (git-ignored live adapters)",
+      "this public Git tree"
+    ]
+  },
+  "gleaning": {
+    "eightHourWindow": "2026-12-03 public-repo stand-up (synthetic fixtures only)",
+    "winner": "this repository construction session; no private mailbox or calendar store was ingested",
+    "counts": {
+      "messages": "0 private messages; demo board uses synthetic threads only",
+      "actions": "public tree created: dashboard, SOP, modus operandi, eight numbered tasks, secret-scan"
+    },
+    "caveats": [
+      "No live Gmail, iCloud Mail, USPS, or Apple Calendar payloads are stored in git.",
+      "Demo Zoom URLs use example.com.",
+      "Hard blocks are labeled by time, not by personal names."
+    ]
+  },
+  "reapportionment": {
+    "activeCap": "4-6",
+    "activeCapMin": 4,
+    "activeCapMax": 6,
+    "aspirationalPool": 8,
+    "honesty": "Eight numbered tasks exist; only 4-6 should be active workstreams at once. Mail triage (1, 2, 7) may run in parallel; calendar writes (4, 5, 6) are sequential on the shared calendar path.",
+    "tiers": [
+      {
+        "tier": "P0",
+        "label": "Mail, portals, and Zoom hygiene"
+      },
+      {
+        "tier": "P1",
+        "label": "Calendar, reminders, and USPS"
+      },
+      {
+        "tier": "P2",
+        "label": "Public-repo and SOP maintenance"
+      }
+    ],
+    "lanes": [
+      {
+        "name": "Four-day mail + portals",
+        "priority": "P0",
+        "tasks": [
+          1,
+          2,
+          7
+        ],
+        "allocatedSlots": 2,
+        "gate": "Replies sent; no private bodies in git"
+      },
+      {
+        "name": "Calendar / reminders / Zoom",
+        "priority": "P1",
+        "tasks": [
+          4,
+          5,
+          6
+        ],
+        "allocatedSlots": 1,
+        "gate": "No overlaps; T−5 reminder; T−60 Zoom rule"
+      },
+      {
+        "name": "USPS Huntington category",
+        "priority": "P1",
+        "tasks": [
+          3
+        ],
+        "allocatedSlots": 1,
+        "gate": "Arrived only when physical piece is in hand; no images in git"
+      },
+      {
+        "name": "Public tree hygiene",
+        "priority": "P2",
+        "tasks": [
+          8
+        ],
+        "allocatedSlots": 0,
+        "gate": "secret-scan and --check both green"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Gmail triage last 4 days",
+      "status": "in-progress",
+      "owner": "EmailOps",
+      "dependencies": [],
+      "parallel": true,
+      "priorityLane": "P0",
+      "allocatedSlots": 1,
+      "last_updated": "2026-12-03 9:00 AM ET",
+      "refs": [
+        "SOP.md §1",
+        "PLAYBOOK.md ECO-1"
+      ],
+      "notes": "Sweep Gmail for the last 4 days. Reply to every unanswered job inquiry and scheduling email. Synthetic demo threads ship in PLAY.html; live mail stays behind git-ignored config.",
+      "history": [
+        {
+          "at": "2026-12-03 9:00 AM ET",
+          "status": "in-progress",
+          "note": "seeded with public-safe dashboard and SOP"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "iCloud Mail triage last 4 days",
+      "status": "in-progress",
+      "owner": "EmailOps",
+      "dependencies": [],
+      "parallel": true,
+      "priorityLane": "P0",
+      "allocatedSlots": 1,
+      "last_updated": "2026-12-03 9:00 AM ET",
+      "refs": [
+        "SOP.md §1",
+        "PLAYBOOK.md ECO-1"
+      ],
+      "notes": "Same 4-day unanswered rule on iCloud Mail. Parallel with Gmail because the mailboxes are disjoint; do not paste private bodies into git.",
+      "history": [
+        {
+          "at": "2026-12-03 9:00 AM ET",
+          "status": "in-progress",
+          "note": "seeded with public-safe dashboard and SOP"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "USPS Huntington Bank mail tracking",
+      "status": "queued",
+      "owner": "EmailOps",
+      "dependencies": [],
+      "parallel": true,
+      "priorityLane": "P1",
+      "allocatedSlots": 1,
+      "last_updated": "2026-12-03 9:00 AM ET",
+      "refs": [
+        "SOP.md §2",
+        "PLAYBOOK.md ECO-3"
+      ],
+      "notes": "Track USPS Informed Delivery pieces in the Huntington Bank category. Expected vs arrived. No account numbers, street addresses, or scan images in this repository.",
+      "history": [
+        {
+          "at": "2026-12-03 9:00 AM ET",
+          "status": "queued",
+          "note": "seeded"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Apple Calendar sync no overlaps",
+      "status": "in-progress",
+      "owner": "EmailOps",
+      "dependencies": [
+        1,
+        2,
+        7
+      ],
+      "parallel": false,
+      "priorityLane": "P1",
+      "allocatedSlots": 1,
+      "last_updated": "2026-12-03 9:00 AM ET",
+      "refs": [
+        "SOP.md §3–4",
+        "PLAYBOOK.md ECO-4"
+      ],
+      "notes": "3–4 week horizon. No overlapping meetings (overrides Chaucer's temporary double-book rule). Hard block Tue/Thu 6–7 PM ET. Send Edgar the calendar/meeting link for every meeting created.",
+      "history": [
+        {
+          "at": "2026-12-03 9:00 AM ET",
+          "status": "in-progress",
+          "note": "engine refuses overlaps; demo horizon loaded"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Apple Reminders T minus 5",
+      "status": "queued",
+      "owner": "EmailOps",
+      "dependencies": [
+        4
+      ],
+      "parallel": false,
+      "priorityLane": "P1",
+      "allocatedSlots": 0,
+      "last_updated": "2026-12-03 9:00 AM ET",
+      "refs": [
+        "SOP.md §5",
+        "PLAYBOOK.md ECO-5"
+      ],
+      "notes": "One Apple Reminder five minutes before every live meeting. Overrides Chaucer's 1-hour reminder rule. Past meetings do not get a new reminder.",
+      "history": [
+        {
+          "at": "2026-12-03 9:00 AM ET",
+          "status": "queued",
+          "note": "seeded; checklist lives on the T−5 tab"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Zoom-link chaser T minus 60",
+      "status": "in-progress",
+      "owner": "EmailOps",
+      "dependencies": [
+        4
+      ],
+      "parallel": true,
+      "priorityLane": "P0",
+      "allocatedSlots": 0,
+      "last_updated": "2026-12-03 9:00 AM ET",
+      "refs": [
+        "SOP.md §6",
+        "PLAYBOOK.md ECO-6 ECO-7"
+      ],
+      "notes": "Chase Zoom links continuously. If a video meeting still lacks a Zoom link 1 hour before start, delete it and notify Edgar (overrides Chaucer's 30-minute / later T−5 ladders). Phone interviews where the employer calls you are exempt.",
+      "history": [
+        {
+          "at": "2026-12-03 9:00 AM ET",
+          "status": "in-progress",
+          "note": "dashboard watch implements T−60 auto-cancel on synthetic fixtures"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Portal and LinkedIn responses",
+      "status": "queued",
+      "owner": "EmailOps",
+      "dependencies": [],
+      "parallel": true,
+      "priorityLane": "P0",
+      "allocatedSlots": 0,
+      "last_updated": "2026-12-03 9:00 AM ET",
+      "refs": [
+        "SOP.md §1",
+        "PLAYBOOK.md ECO-2"
+      ],
+      "notes": "Reply to LinkedIn InMail and job-portal threads. A non-repliable notification email is not the thread — open the portal. Tag [BLOCK:PORTAL] when a browser pass is required.",
+      "history": [
+        {
+          "at": "2026-12-03 9:00 AM ET",
+          "status": "queued",
+          "note": "seeded"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Public repo and SOP maintenance",
+      "status": "in-progress",
+      "owner": "EmailOps",
+      "dependencies": [],
+      "parallel": true,
+      "priorityLane": "P2",
+      "allocatedSlots": 0,
+      "last_updated": "2026-12-03 9:00 AM ET",
+      "refs": [
+        "MODUS-OPERANDI.md",
+        "GIT-TREE.md",
+        "scripts/secret-scan.sh"
+      ],
+      "notes": "Keep SOP.md, MODUS-OPERANDI.md, GIT-TREE.md, and this ledger in sync. Run append-task.js --check and scripts/secret-scan.sh before every commit. No PII, no secrets.",
+      "history": [
+        {
+          "at": "2026-12-03 9:00 AM ET",
+          "status": "in-progress",
+          "note": "public tree stood up"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "run.exe and discernment-update hook",
+      "status": "in-progress",
+      "owner": "EmailOps",
+      "dependencies": [],
+      "parallel": true,
+      "priorityLane": "P2",
+      "allocatedSlots": 0,
+      "last_updated": "2026-12-03 10:34 AM ET",
+      "refs": [],
+      "notes": "POSIX run.exe at app root and nested sub-apps; discern-update.js via Discerner :8795 or local Ollama. Every new app/sub-app must ship run.exe.",
+      "history": [
+        {
+          "at": "2026-12-03 10:34 AM ET",
+          "status": "in-progress",
+          "note": "created"
+        }
+      ]
+    }
+  ],
+  "modusOperandi": [
+    {
+      "title": "Write-forward only, no undo",
+      "text": "Move forward; never destroy the path behind. Status changes append a history row.",
+      "source": "GbotAR0 SOP-AppCreationModusOperandi / this MODUS-OPERANDI.md"
+    },
+    {
+      "title": "Secret-pattern scan before every commit",
+      "text": "scripts/secret-scan.sh must exit 0. Hits halt the commit. No tokens, keys, .env, phones, or personal emails.",
+      "source": "GbotAR0 SOP-GitArchitecture"
+    },
+    {
+      "title": "Double-ledger every action",
+      "text": "execution-log.md plus a master-task-list history entry. Authored is not executed.",
+      "source": "Chaucer GODISALIVE doctrine / this MODUS-OPERANDI.md"
+    },
+    {
+      "title": "Block tags instead of silent stalls",
+      "text": "When a path cannot be written, file [BLOCK:…] with a non-secret reason.",
+      "source": "this MODUS-OPERANDI.md §4"
+    },
+    {
+      "title": "Newest dated instruction wins",
+      "text": "This app's T−5 reminder, T−60 Zoom cancel, and no-overlap calendar rules supersede older Chaucer ladders.",
+      "source": "SOP.md 2026-12-03"
+    },
+    {
+      "title": "Zero fabrication",
+      "text": "Never invent GREEN or LIVE. Report only observed statuses and hashes.",
+      "source": "GbotAR0 SOP-AppCreationModusOperandi"
+    },
+    {
+      "title": "run.exe on every app and nested sub-app",
+      "text": "POSIX #!/usr/bin/env bash, chmod +x, --list / --help / direct plays via local Ollama Qwen. Required at every new app and nested sub-app root.",
+      "source": "this MODUS-OPERANDI.md §6 / SOP.md §10"
+    },
+    {
+      "title": "Discern then file",
+      "text": "Every chat prompt/response is classified by scripts/discern-update.js (Discerner 127.0.0.1:8795 or Ollama fallback) before write-forward updates.",
+      "source": "DISCERNER.md / GbotAR0 SOP-AppCreationModusOperandi §5"
+    }
+  ],
+  "sops": [
+    {
+      "title": "Email & Calendar Operations SOP",
+      "file": "SOP.md (repo root)",
+      "summary": "4-day Gmail/iCloud/portal triage; USPS Huntington tracking; no-overlap Apple Calendar; T−5 reminders; T−60 Zoom auto-cancel with phone-employer-calls exempt."
+    },
+    {
+      "title": "Modus Operandi",
+      "file": "MODUS-OPERANDI.md (repo root)",
+      "summary": "Write-forward git, secret scan, double-ledger, block tags, BioLama playable contract."
+    },
+    {
+      "title": "Ollama default",
+      "file": "SOP-OllamaDefault.md (repo root)",
+      "summary": "Local inference at http://127.0.0.1:11434; pin 127.0.0.1 not localhost."
+    },
+    {
+      "title": "Git architecture (sibling, not copied)",
+      "file": "GbotAR0 SOP-GitArchitecture.md (external pointer)",
+      "summary": "Separate repos, no force-push, GbotAR0-only credentials, AGNG2 quarantine stays out of this tree."
+    },
+    {
+      "title": "Discernment-update",
+      "file": "DISCERNER.md (repo root)",
+      "summary": "Classify every chat prompt/response via Discerner :8795 or local Ollama; write-forward filing only."
+    }
+  ]
+}

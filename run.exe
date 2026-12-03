@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Email & Calendar Operations play launcher.
+# POSIX bash script named run.exe so every app and nested sub-app has the same entry.
+#   ./run.exe --list
+#   ./run.exe --help
+#   ./run.exe <play>
+set -euo pipefail
+REPO_ROOT="$(cd "$(dirname "$0")" && pwd)"
+APP_SLUG="email-calendar-ops"
+# shellcheck source=scripts/run-lib.sh
+source "$REPO_ROOT/scripts/run-lib.sh"
+run_main "$@"

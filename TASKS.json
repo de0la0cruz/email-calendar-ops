@@ -1,0 +1,73 @@
+{
+  "schema": "biolama.tasks/v1",
+  "app": "email-calendar-ops",
+  "title": "Email & Calendar Operations",
+  "tagline": "Four-day mail triage, USPS bank-mail tracker, non-overlapping Apple Calendar, T−5 reminders, T−60 Zoom chaser.",
+  "ollama": "http://127.0.0.1:11434",
+  "license": "MIT",
+  "timezone": "America/Detroit",
+  "steps": [
+    {
+      "id": "step-01",
+      "title": "Four-day Gmail triage",
+      "detail": "Sweep the last 4 days of Gmail. Reply to every unanswered job inquiry and scheduling email."
+    },
+    {
+      "id": "step-02",
+      "title": "Four-day iCloud Mail triage",
+      "detail": "Same 4-day unanswered rule on iCloud Mail."
+    },
+    {
+      "id": "step-03",
+      "title": "LinkedIn and job-portal responses",
+      "detail": "Reply inside the portal when the notification email is non-repliable."
+    },
+    {
+      "id": "step-04",
+      "title": "USPS Informed Delivery — Huntington category",
+      "detail": "Track expected vs arrived financial-institution mail. No account numbers or street images in git."
+    },
+    {
+      "id": "step-05",
+      "title": "Non-overlapping Apple Calendar (3–4 weeks)",
+      "detail": "Book without overlaps. Honor Tue/Thu 6–7 PM ET. Send Edgar the calendar/meeting link for every meeting created."
+    },
+    {
+      "id": "step-06",
+      "title": "Apple Reminder at T−5 minutes",
+      "detail": "One reminder five minutes before every live meeting. Overrides the older 1-hour reminder rule."
+    },
+    {
+      "id": "step-07",
+      "title": "Zoom-link chaser at T−60",
+      "detail": "Chase continuously. Delete and notify if a video meeting still lacks a Zoom link 1 hour before start. Phone interviews where the employer calls you are exempt."
+    },
+    {
+      "id": "step-08",
+      "title": "Public-repo hygiene",
+      "detail": "Run append-task.js --check and scripts/secret-scan.sh. Commit write-forward only."
+    },
+    {
+      "id": "step-09",
+      "title": "run.exe play launcher",
+      "detail": "POSIX bash run.exe at the app root and at every nested sub-app. --list, --help, and direct plays via local Ollama Qwen."
+    },
+    {
+      "id": "step-10",
+      "title": "Discernment-update",
+      "detail": "scripts/discern-update.js classifies every chat prompt/response (Discerner 127.0.0.1:8795 or Ollama 127.0.0.1:11434) before write-forward updates."
+    }
+  ],
+  "open_tasks": [
+    {
+      "id": "oss-01",
+      "title": "Gather first peer-review feedback via Issues",
+      "status": "open"
+    },
+    {
+      "id": "oss-02",
+      "title": "Wire live mail/calendar adapters behind git-ignored config.local.json",
+      "status": "open"
+    }
+  ]
+}
